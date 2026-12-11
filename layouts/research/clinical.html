@@ -1,0 +1,54 @@
+{{ define "main" }}
+{{ $data := hugo.Data.clinical_research }}
+<div class="container">
+  <div class="breadcrumb">
+    <a href="{{ "/" | relURL }}">ホーム</a> &gt; <a href="{{ "research/" | relURL }}">研究</a> &gt; {{ .Title }}
+  </div>
+  <div class="page-header">
+    <h1>{{ .Title }}</h1>
+  </div>
+
+  <div class="prose">
+    <p>本ページは当科で実施している研究の状況をお知らせするもので、参加者の募集を目的とするものではありません。</p>
+  </div>
+
+  <div class="content-section">
+    <h2>情報公開（オプトアウト）</h2>
+    <p>以下の研究では、通常の診療で得られた情報を利用します。ご自身の情報の利用を希望されない場合は、下記の問い合わせ先へご連絡ください。利用をお断りになっても、不利益を受けることはありません。</p>
+    {{ range where $data.studies "section" "optout" }}
+      {{ partial "clinical-study.html" . }}
+    {{ else }}
+      <p>現在、掲載している研究はありません。</p>
+    {{ end }}
+  </div>
+
+  <div class="content-section">
+    <h2>実施中の研究</h2>
+    {{ range where $data.studies "section" "ongoing" }}
+      {{ partial "clinical-study.html" . }}
+    {{ else }}
+      <p>現在、掲載している研究はありません。</p>
+    {{ end }}
+  </div>
+
+  <div class="content-section">
+    <h2>終了した研究</h2>
+    {{ range where $data.studies "section" "finished" }}
+      {{ partial "clinical-study.html" . }}
+    {{ else }}
+      <p>現在、掲載している研究はありません。</p>
+    {{ end }}
+  </div>
+
+  <div class="content-section">
+    <h2>問い合わせ先</h2>
+    <p>
+      香川大学医学部附属病院 呼吸器・乳腺内分泌外科<br>
+      {{ .Site.Params.address }}<br>
+      電話：087-898-5111（代表）平日 8:30〜17:15
+    </p>
+  </div>
+
+  <p style="text-align:right; font-size:13px; color:var(--text-light);">最終更新日：{{ $data.updated }}</p>
+</div>
+{{ end }}

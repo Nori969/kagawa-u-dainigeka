@@ -1,0 +1,16 @@
+<div style="margin:24px 0 8px;">
+  <h3>{{ .title }}</h3>
+  <table class="schedule-table">
+    <tbody>
+      {{ with .target }}<tr><th>対象となる方</th><td>{{ . }}</td></tr>{{ end }}
+      {{ with .type }}<tr><th>研究の種類</th><td>{{ . }}</td></tr>{{ end }}
+      {{ with .role }}<tr><th>当科の役割</th><td>{{ . }}</td></tr>{{ end }}
+      {{ with .leader }}<tr><th>研究責任者</th><td>{{ . }}</td></tr>{{ end }}
+      {{ with .period }}<tr><th>研究期間</th><td>{{ . }}</td></tr>{{ end }}
+      {{ with .number }}<tr><th>倫理審査</th><td>承認番号 {{ . }}{{ with $.approved }}（{{ . }}承認）{{ end }}</td></tr>{{ end }}
+      {{ with .registry }}<tr><th>登録番号</th><td>{{ . }}</td></tr>{{ end }}
+      {{ with .results }}<tr><th>成果</th><td>{{ . }}</td></tr>{{ end }}
+      {{ with .pdf }}<tr><th>情報公開文書</th><td><a href="{{ printf "pdf/clinical/%s" . | relURL }}" target="_blank" rel="noopener">PDFを開く</a></td></tr>{{ end }}
+    </tbody>
+  </table>
+</div>

@@ -7,12 +7,13 @@ document.addEventListener('DOMContentLoaded', function() {
     {year:'2017',total:230,lung:126,robot:0},
     {year:'2018',total:218,lung:148,robot:0},
     {year:'2019',total:235,lung:153,robot:0},
-    {year:'2020',total:244,lung:159,robot:4},
-    {year:'2021',total:221,lung:141,robot:5},
-    {year:'2022',total:232,lung:133,robot:25},
+    {year:'2020',total:237,lung:158,robot:4},
+    {year:'2021',total:225,lung:146,robot:5},
+    {year:'2022',total:232,lung:134,robot:25},
     {year:'2023',total:294,lung:173,robot:38},
-    {year:'2024',total:256,lung:178,robot:74},
-    {year:'2025',total:260,lung:174,robot:137}
+    {year:'2024',total:256,lung:178,robot:81},
+    {year:'2025',total:270,lung:176,robot:138},
+    {year:'2026',total:224,lung:152,robot:138}
   ];
 
   var maxVal = 350;
@@ -98,7 +99,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Year
     ctx.fillStyle = '#666';
     ctx.font = '11px sans-serif';
-    ctx.fillText(d.year + '年', cx, pad.top + h + 16);
+    ctx.fillText(d.year + '年' + (d.year === '2026' ? '※' : ''), cx, pad.top + h + 16);
   }
 
   // Legend

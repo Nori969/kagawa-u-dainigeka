@@ -124,6 +124,12 @@ enableRobotsTXT = true
     url = "/research/achievements/"
     weight = 2
   [[menu.main]]
+    identifier = "research-clinical"
+    name = "臨床研究のお知らせ"
+    parent = "research"
+    url = "/research/clinical/"
+    weight = 3
+  [[menu.main]]
     identifier = "resident"
     name = "研修医・学生の方へ"
     url = "/resident/"
