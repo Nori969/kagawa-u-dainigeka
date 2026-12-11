@@ -23,17 +23,17 @@ description: "入局を検討されている方へ"
 
 ## バリュー
 
-### Practice — 究極の低侵襲手術
+### Practice — 小さな傷で、大きな安心を
 
-悪性腫瘍に対して根治性の高い手術を安全に行うのは勿論、可能な限り患者さんの負担が少ない低侵襲手術を目指しています。「大学病院に見捨てられるといくところはない」。頼ってくる人、困っている人を救うことが<strong>"最後の砦"</strong>としての使命です。
+根治性は譲らない。そのうえで、体への負担はできるだけ小さく。胸腔鏡・ロボット手術から乳房再建まで、一人ひとりに合った治療を追求します。そして、頼ってきた人を支える<strong>"最後の砦"</strong>であり続けます。
 
-### Study — 臨床課題克服を目指した研究
+### Study — その「なぜ？」が、次の治療になる
 
-臨床研究は、日常診療の中での疑問を解決し、よりよい診療を提供するために積極的に行っています。基礎研究は、再生医療・がん遺伝子に加え、2022年の矢島教授赴任後は腫瘍免疫研究が加わりました。試行し、思考し続ける日々を送っています。
+手術室や病棟で生まれた疑問が、研究の出発点です。臨床研究に加え、再生医療、がん遺伝子、腫瘍免疫の基礎研究にも取り組んでいます。考えて、試して、また考える。そんな毎日を一緒に楽しみませんか。
 
-### Education — 未来の外科医療を担う外科医の育成
+### Education — 学びたい人が、伸びる場所
 
-学生指導は大学でしか経験できません。臨床教育、研究教育、さらには地域の医療機関への講演や外科手術手技講習会の主催など、<strong>"学びたいと思う人達が集う場所であり続けたい"</strong>。それが私たちの思いです。
+手術も研究も、一人にはしません。臨床と研究の両面から指導し、手術手技講習会の開催や地域での講演にも力を入れています。<strong>"学びたいと思う人が集まる場所"</strong>であり続けます。
 
 </div>
 
@@ -43,12 +43,12 @@ description: "入局を検討されている方へ"
 
 <div style="display:flex; flex-wrap:wrap; gap:24px; justify-content:center; margin:24px 0;">
   <div style="text-align:center; flex:1; min-width:140px;">
-    <p style="font-size:36px; font-weight:700; color:var(--primary); margin:0;">294</p>
-    <p style="font-size:13px; color:#666;">呼吸器外科 年間手術数（2023年）</p>
+    <p style="font-size:36px; font-weight:700; color:var(--primary); margin:0;">270</p>
+    <p style="font-size:13px; color:#666;">呼吸器外科 年間手術数（2025年）</p>
   </div>
   <div style="text-align:center; flex:1; min-width:140px;">
-    <p style="font-size:36px; font-weight:700; color:var(--primary); margin:0;">150+</p>
-    <p style="font-size:13px; color:#666;">呼吸器外科 肺癌手術数/年</p>
+    <p style="font-size:36px; font-weight:700; color:var(--primary); margin:0;">176</p>
+    <p style="font-size:13px; color:#666;">呼吸器外科 肺癌手術数（2025年）</p>
   </div>
   <div style="text-align:center; flex:1; min-width:140px;">
     <p style="font-size:36px; font-weight:700; color:var(--primary); margin:0;">235+</p>
@@ -68,10 +68,9 @@ description: "入局を検討されている方へ"
 
 ### 医局員構成
 
-- 医局員数：28名
+- 医局員数：24名
 - 関連施設：9か所（香川県内外）
-- 女性比率：30代以下で40%
-- 四国外出身者が64%在籍 — 全国から集まる医局です
+- 女性比率：医局全体で約3割、大学勤務では6割以上
 
 ### ワークライフバランス
 
