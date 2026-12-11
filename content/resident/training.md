@@ -5,7 +5,7 @@ description: "入局を検討されている方へ"
 
 <div style="text-align:center; margin-bottom:32px;">
   <p style="font-size:14px; color:#666; letter-spacing:2px;">Kagawa University, Department of General Thoracic Surgery, Breast and Endocrinological Surgery</p>
-  <h2 style="font-size:24px; color:var(--primary); margin:8px 0;">心と体に優しい外科医療の実践を目指して</h2>
+  <h2 style="font-size:24px; color:var(--primary); margin:8px 0;">心と身体に優しい外科医療の実践を目指して</h2>
   <p style="font-size:15px; color:#666;">患者本位な大学病院医局だからできること</p>
 </div>
 
@@ -15,6 +15,29 @@ description: "入局を検討されている方へ"
 
 <div style="text-align:center; margin: 16px 0 24px;">
   <p style="font-size:22px; color:var(--primary); font-weight:700; letter-spacing:2px;">心と身体に優しい外科医療を実践する</p>
+</div>
+
+</div>
+
+<div class="content-section">
+
+## ロボット区域切除が、日常にある。
+
+呼吸器外科では、ロボット支援手術（ダビンチ）と、肺の機能を残す区域切除に力を入れています。
+
+<div style="display:flex; flex-wrap:wrap; gap:24px; justify-content:center; margin:24px 0;">
+  <div style="text-align:center; flex:1; min-width:140px;">
+    <p style="font-size:36px; font-weight:700; color:var(--primary); margin:0;">120例</p>
+    <p style="font-size:13px; color:#666;">肺癌の区域切除（2025年）</p>
+  </div>
+  <div style="text-align:center; flex:1; min-width:140px;">
+    <p style="font-size:36px; font-weight:700; color:var(--primary); margin:0;">約8割</p>
+    <p style="font-size:13px; color:#666;">肺癌手術のうち区域・亜区域切除（2025年）</p>
+  </div>
+  <div style="text-align:center; flex:1; min-width:140px;">
+    <p style="font-size:36px; font-weight:700; color:var(--primary); margin:0;">約9割</p>
+    <p style="font-size:13px; color:#666;">肺癌手術のうちロボット支援下（2026年11月26日現在）</p>
+  </div>
 </div>
 
 </div>
@@ -64,6 +87,17 @@ description: "入局を検討されている方へ"
 
 <div class="content-section">
 
+## 研修の流れ（呼吸器外科の目安）
+
+- <strong>卒後2〜3年目から</strong> — 胸腔鏡手術の術者
+- <strong>卒後4〜5年目ごろから</strong> — ロボット支援手術の術者
+
+<p style="font-size:13px; color:#666;">※経験や資格の取得状況によって異なります。</p>
+
+</div>
+
+<div class="content-section">
+
 ## 働く環境
 
 ### 医局員構成
@@ -78,10 +112,6 @@ description: "入局を検討されている方へ"
   <div style="text-align:center; flex:1; min-width:140px;">
     <p style="font-size:36px; font-weight:700; color:var(--primary); margin:0;">100%</p>
     <p style="font-size:13px; color:#666;">育児休業取得後復帰率</p>
-  </div>
-  <div style="text-align:center; flex:1; min-width:140px;">
-    <p style="font-size:36px; font-weight:700; color:var(--primary); margin:0;">100%</p>
-    <p style="font-size:13px; color:#666;">有給取得率</p>
   </div>
   <div style="text-align:center; flex:1; min-width:140px;">
     <p style="font-size:36px; font-weight:700; color:var(--primary); margin:0;">15名</p>
@@ -142,5 +172,5 @@ description: "入局を検討されている方へ"
 <div style="text-align:center; margin-top:32px;">
   <p style="font-size:18px; font-weight:600; color:var(--primary);">入局お待ちしております。</p>
   <p style="margin-top:8px;">香川大学 呼吸器乳腺内分泌外科</p>
-  <p style="margin-top:4px;">見学・入局のご相談は医局までお気軽にご連絡ください。</p>
+  <p style="margin-top:4px;">見学・入局のご相談は、医局（TEL 087-891-2191）までお気軽にご連絡ください。</p>
 </div>
