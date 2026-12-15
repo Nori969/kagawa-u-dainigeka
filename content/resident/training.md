@@ -21,22 +21,22 @@ description: "入局を検討されている方へ"
 
 <div class="content-section">
 
-## ロボット区域切除が、日常にある。
+## ロボット手術が、日常にある。
 
-呼吸器外科では、ロボット支援手術（ダビンチ）と、肺の機能を残す区域切除に力を入れています。
+呼吸器外科では、ロボット支援手術（ダビンチ）で、肺をできるだけ残す手術（区域切除など）に取り組んでいます。
 
 <div style="display:flex; flex-wrap:wrap; gap:24px; justify-content:center; margin:24px 0;">
   <div style="text-align:center; flex:1; min-width:140px;">
-    <p style="font-size:36px; font-weight:700; color:var(--primary); margin:0;">120例</p>
-    <p style="font-size:13px; color:#666;">肺癌の区域切除（2025年）</p>
+    <p style="font-size:36px; font-weight:700; color:var(--primary); margin:0;">約9割</p>
+    <p style="font-size:13px; color:#666;">肺癌手術のうちロボット支援下（2026年11月26日現在）</p>
   </div>
   <div style="text-align:center; flex:1; min-width:140px;">
     <p style="font-size:36px; font-weight:700; color:var(--primary); margin:0;">約8割</p>
-    <p style="font-size:13px; color:#666;">肺癌手術のうち区域・亜区域切除（2025年）</p>
+    <p style="font-size:13px; color:#666;">肺癌手術のうち、肺をできるだけ残す手術（区域・亜区域切除）（2025年）</p>
   </div>
   <div style="text-align:center; flex:1; min-width:140px;">
-    <p style="font-size:36px; font-weight:700; color:var(--primary); margin:0;">約9割</p>
-    <p style="font-size:13px; color:#666;">肺癌手術のうちロボット支援下（2026年11月26日現在）</p>
+    <p style="font-size:36px; font-weight:700; color:var(--primary); margin:0;">120例</p>
+    <p style="font-size:13px; color:#666;">肺癌の区域切除（2025年）</p>
   </div>
 </div>
 
@@ -93,6 +93,8 @@ description: "入局を検討されている方へ"
 - <strong>卒後4〜5年目ごろから</strong> — ロボット支援手術の術者
 
 <p style="font-size:13px; color:#666;">※経験や資格の取得状況によって異なります。</p>
+
+肺の区域の構造は複雑ですが、手術前に3D-CTで血管や気管支の走り方を確認してから手術に入ります。症例ごとに、術者や指導医と一緒に確認しながら学べます。
 
 </div>
 
