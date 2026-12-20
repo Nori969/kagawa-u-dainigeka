@@ -6,6 +6,11 @@ on:
   schedule:
     - cron: "17 0 1 * *"   # 毎月1日 9:17（日本時間）
   workflow_dispatch:
+    inputs:
+      debug:
+        description: "検索条件ごとの件数だけ表示する（Issueは作らない）"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -21,6 +26,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
       - name: Search PubMed and open issues
-        run: python3 scripts/paper_alert.py
+        run: python3 scripts/paper_alert.py ${{ inputs.debug && '--debug' || '' }}
         env:
           GH_TOKEN: ${{ github.token }}

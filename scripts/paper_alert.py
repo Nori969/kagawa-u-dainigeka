@@ -104,7 +104,26 @@ def issue_body(p, abs_text):
 """
 
 
+def debug():
+    """検索条件を1つずつ足したときの件数を表示する（0件のときの原因調べ用）。"""
+    def count(term):
+        time.sleep(0.4)
+        r = json.loads(eutils("esearch", term=term, retmax=0, retmode="json"))
+        return r["esearchresult"].get("count"), r["esearchresult"].get("querytranslation", "")
+    aff, since = CFG["affiliation"], CFG["since"]
+    for a in CFG["authors"]:
+        steps = [f'"{a}"[1au]',
+                 f'"{a}"[1au] AND "{aff}"[ad]',
+                 f'"{a}"[1au] AND "{aff}"[ad] AND english[la]',
+                 f'"{a}"[1au] AND "{aff}"[ad] AND english[la] AND ("{since}"[edat] : "3000"[edat])']
+        print(a, [count(t)[0] for t in steps])
+    print("全体:", count(build_query()))
+    print("DOIで直接:", count("10.1038/s41598-026-73059-9[doi]"))
+
+
 def main():
+    if "--debug" in sys.argv:
+        return debug()
     papers = search()
     site = already_on_site()
     seen = set() if DRY else already_alerted()
