@@ -10,9 +10,16 @@
 		
 		
 		
-			<lastBuildDate>Thu, 30 Jul 2026 00:00:00 +0000</lastBuildDate>
+			<lastBuildDate>Sun, 20 Dec 2026 00:00:00 +0000</lastBuildDate>
 		
 			<atom:link href="https://nori969.github.io/kagawa-u-dainigeka/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>関連施設のページを公開しました</title>
+				<link>https://nori969.github.io/kagawa-u-dainigeka/news/facilities-page/</link>
+				<pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://nori969.github.io/kagawa-u-dainigeka/news/facilities-page/</guid>
+				<description>&lt;p&gt;当科の医局員が勤務している関連施設を、地図でご覧いただけるページを公開いたしました。&lt;/p&gt;&#xA;&lt;p&gt;香川県と西日本の地図を切り替えてご覧いただけます。病院名を選ぶと、各施設の公式サイトへ移動します。&lt;/p&gt;&#xA;&lt;p&gt;&lt;a href=&#34;../../intro/facilities/&#34;&gt;関連施設はこちら&lt;/a&gt;&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>ホームページに公式Instagramへのリンクを追加しました</title>
 				<link>https://nori969.github.io/kagawa-u-dainigeka/news/instagram-start/</link>
