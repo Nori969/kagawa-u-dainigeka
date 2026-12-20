@@ -32,11 +32,17 @@ enableRobotsTXT = true
     url = "/intro/history/"
     weight = 2
   [[menu.main]]
+    identifier = "intro-facilities"
+    name = "関連施設"
+    parent = "intro"
+    url = "/intro/facilities/"
+    weight = 3
+  [[menu.main]]
     identifier = "intro-to-pt-mp"
     name = "患者様・医療関係者の方へ"
     parent = "intro"
     url = "/intro/to-pt-mp/"
-    weight = 3
+    weight = 4
   [[menu.main]]
     identifier = "to-pt-mp"
     name = "患者様・医療関係者の皆様へ"

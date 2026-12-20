@@ -1,0 +1,253 @@
+{{ define "main" }}
+<style>
+/* ===========================================================
+   関連施設マップ（このページ専用。.rm 配下にスコープ）
+   色はサイト共通の変数（style.css の :root）を使う。
+   =========================================================== */
+.rm{--rm-muted:var(--text-light);--rm-line:var(--border);--rm-navy:var(--primary);
+  --rm-teal:var(--primary-light);--rm-mint:var(--accent);line-height:1.7}
+.rm *{box-sizing:border-box}
+.rm .lede{margin:0 0 20px;color:var(--rm-muted);font-size:.94rem}
+
+.rm .tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.rm .tab{font:inherit;font-weight:700;font-size:.92rem;cursor:pointer;border:1px solid var(--rm-line);
+  background:var(--bg-white);color:var(--rm-muted);border-radius:999px;padding:8px 18px}
+.rm .tab[aria-selected="true"]{background:var(--rm-navy);border-color:var(--rm-navy);color:#fff}
+.rm .tab:focus-visible{outline:2px solid var(--rm-teal);outline-offset:2px}
+
+.rm .grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:820px){.rm .grid{grid-template-columns:1fr}}
+.rm .card{background:var(--bg-white);border:1px solid var(--rm-line);border-radius:var(--radius);
+  box-shadow:var(--shadow);overflow:hidden;min-width:0}
+.rm .card-h{padding:14px 18px;border-bottom:1px solid var(--rm-line);display:flex;
+  justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.rm .card-h b{font-size:1rem;color:var(--primary-dark)}
+.rm .card-h span{color:var(--rm-muted);font-size:.8rem}
+
+.rm .mapbox{position:relative;margin:10px;border-radius:6px;overflow:hidden;
+  border:1px solid var(--rm-line);background:var(--bg);aspect-ratio:8/5;min-height:300px}
+/* 狭い画面では縦横比より高さを優先（aspect-ratio と min-height の組み合わせで横にはみ出すため） */
+@media (max-width:600px){.rm .mapbox{aspect-ratio:auto;height:340px}}
+.rm .mapbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;
+  pointer-events:none}            /* 固定表示：ピンがずれないように地図は動かさない */
+.rm .openmap{position:absolute;left:0;top:0;width:250px;height:62px;display:block;z-index:2}
+/* ↑ Googleの「マップで開く」ボタンの上に重ねる透明リンク。
+     GoogleがUIを変えたら、この width/height を直す。 */
+.rm .pins{position:absolute;inset:0;pointer-events:none}
+.rm .gpin{position:absolute;transform:translate(-50%,-50%);text-decoration:none;
+  pointer-events:auto;line-height:0}
+.rm .gmark{display:block;width:15px;height:15px;border-radius:50%;border:3px solid #fff;
+  box-shadow:0 1px 5px rgba(0,0,0,.45);transition:transform .12s ease}
+.rm .gpin:hover .gmark,.rm .gpin:focus-visible .gmark{transform:scale(1.25)}
+.rm .glabel{position:absolute;white-space:nowrap;font-size:12px;font-weight:700;line-height:1.5;
+  color:#12203a;background:rgba(255,255,255,.94);border-radius:6px;padding:1px 7px;
+  box-shadow:0 1px 5px rgba(0,0,0,.28)}
+.rm .s-right .glabel{left:14px;top:50%;transform:translateY(-50%)}
+.rm .s-left  .glabel{right:14px;top:50%;transform:translateY(-50%)}
+.rm .s-top   .glabel{bottom:14px;left:50%;transform:translateX(-50%)}
+.rm .s-bottom .glabel{top:14px;left:50%;transform:translateX(-50%)}
+.rm .empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  color:var(--rm-muted);font-size:.9rem;padding:16px;text-align:center}
+
+.rm .legend{display:flex;gap:16px;flex-wrap:wrap;padding:0 18px 14px;color:var(--rm-muted);font-size:.8rem}
+.rm .legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+
+.rm ul.list{list-style:none;margin:0;padding:6px}
+.rm ul.list li{border-bottom:1px solid var(--rm-line)}
+.rm ul.list li:last-child{border-bottom:0}
+.rm .item{display:flex;gap:11px;align-items:flex-start;width:100%;text-decoration:none;color:inherit;
+  padding:11px 12px;border-radius:6px;font:inherit;text-align:left;background:none;border:0;cursor:pointer}
+.rm .item:hover,.rm .item:focus-visible{background:color-mix(in srgb,var(--rm-teal) 9%,transparent)}
+.rm .item .mk{width:11px;height:11px;border-radius:50%;flex:none;margin-top:7px}
+.rm .item .nm{font-weight:700;font-size:.95rem;min-width:0;color:var(--text)}
+.rm .item .sub{display:block;font-weight:400;color:var(--rm-muted);font-size:.78rem;margin-top:1px}
+.rm .item .go{margin-left:auto;color:var(--rm-muted);font-size:.76rem;white-space:nowrap;padding-top:3px}
+.rm .foot{margin-top:22px;color:var(--rm-muted);font-size:.8rem}
+</style>
+
+<div class="container">
+  <div class="breadcrumb">
+    <a href="/">ホーム</a> &gt;
+    {{ with .Parent }}<a href="{{ .Permalink }}">{{ .Title }}</a> &gt;{{ end }}
+    {{ .Title }}
+  </div>
+  <div class="page-header">
+    <h1>{{ .Title }}</h1>
+  </div>
+
+  <div class="rm">
+    <p class="lede">当科の医局員が勤務している病院です。病院名を選ぶと、その病院の公式サイトへ移動します。</p>
+
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="t-kagawa" aria-selected="true" aria-controls="p-map">香川県</button>
+      <button class="tab" role="tab" id="t-west" aria-selected="false" aria-controls="p-map">西日本</button>
+    </div>
+
+    <div class="grid">
+      <div class="card" id="p-map">
+        <div class="card-h"><b id="mapTitle">香川県</b><span id="mapSub"></span></div>
+        <div class="mapbox" id="mapbox">
+          <iframe id="gmap" title="関連施設の地図（Googleマップ）" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <a class="openmap" id="openmap" target="_blank" rel="noopener noreferrer"
+             aria-label="この範囲をGoogleマップで開く"></a>
+          <div class="pins" id="pins"></div>
+        </div>
+        <div class="legend">
+          <span><i style="background:var(--rm-mint)"></i>大学病院</span>
+          <span><i style="background:var(--rm-teal)"></i>関連施設</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><b>施設一覧</b><span>病院名を選ぶと公式サイトへ</span></div>
+        <ul class="list" id="list"></ul>
+      </div>
+    </div>
+
+    <p class="foot">掲載のご承諾をいただいた施設を掲載しています。</p>
+  </div>
+</div>
+
+<script>
+/* ===========================================================
+   施設の追加・削除・URL設定はこの VIEWS だけを直せばよい。
+     n     病院名（表示名）
+     s     一覧に出る所在地などの補足
+     k     'univ'（大学病院）/ 'rel'（関連施設）… 色分けに使う
+     ll    [緯度, 経度]  ピンの位置。Googleマップで右クリック→座標をコピー
+     side  ラベルを出す向き 'right'|'left'|'top'|'bottom'（重なるときに調整）
+     url   公式サイト。ご承諾がまだの施設は null にしておくと地図にも一覧にも出ない
+     jump  このピンを押したとき別のタブへ切り替える（西日本版の香川大学用）
+   カード右上の施設数は、公開中の施設から自動で数える。
+   =========================================================== */
+const VIEWS = {
+  kagawa:{
+    title:'香川県',
+    pins:[
+      {n:'香川大学医学部附属病院', s:'木田郡三木町',   k:'univ', ll:[34.2745,134.1280], side:'bottom', url:'https://www.med.kagawa-u.ac.jp/hosp/'},
+      {n:'KKR高松病院',           s:'高松市天神前',   k:'rel',  ll:[34.3435,134.0487], side:'right',  url:null},
+      {n:'高松市立みんなの病院',   s:'高松市仏生山町', k:'rel',  ll:[34.2817,134.0416], side:'left',   url:null},
+      {n:'坂出市立病院',           s:'坂出市文京町',   k:'rel',  ll:[34.3138,133.8598], side:'left',   url:null}
+    ]
+  },
+  west:{
+    title:'西日本',
+    pins:[
+      {n:'香川大学医学部附属病院', s:'香川県（県内の施設は香川県タブへ）', k:'univ', ll:[34.2745,134.1280], side:'bottom', jump:'kagawa'},
+      {n:'高知医療センター',       s:'高知県高知市',   k:'rel', ll:[33.5610,133.5980], side:'bottom', url:null},
+      {n:'神鋼記念病院',           s:'兵庫県神戸市',   k:'rel', ll:[34.6967,135.2060], side:'left',   url:null},
+      {n:'明和病院',               s:'兵庫県西宮市',   k:'rel', ll:[34.7245,135.3555], side:'top',    url:null},
+      {n:'奈良県総合医療センター', s:'奈良県奈良市',   k:'rel', ll:[34.6850,135.7740], side:'bottom', url:null}
+    ]
+  }
+};
+const KINDS={univ:'var(--rm-mint)', rel:'var(--rm-teal)'};
+const BASE='https://maps.google.com/maps?hl=ja&output=embed&z=';
+
+const gmap=document.getElementById('gmap'), mapbox=document.getElementById('mapbox'),
+      pins=document.getElementById('pins'), openmap=document.getElementById('openmap'),
+      list=document.getElementById('list');
+let cur='kagawa', lastSrc='';
+
+/* Webメルカトル：緯度経度 → ピクセル */
+const TILE=256;
+function prj(lat,lon,z){
+  const s=TILE*Math.pow(2,z), sy=Math.sin(lat*Math.PI/180);
+  return [(lon+180)/360*s, (0.5-Math.log((1+sy)/(1-sy))/(4*Math.PI))*s];
+}
+function unprjLat(y,z){
+  const s=TILE*Math.pow(2,z), n=Math.PI-2*Math.PI*y/s;
+  return 180/Math.PI*Math.atan(0.5*(Math.exp(n)-Math.exp(-n)));
+}
+/* 全ピンが収まる中心とズームを、地図枠の実寸から決める。
+   ピンが1つだけのときは寄りすぎないよう maxZ で止める */
+function fit(ps,W,H,pad,maxZ){
+  const la=ps.map(p=>p.ll[0]), lo=ps.map(p=>p.ll[1]);
+  const n=Math.max(...la), s=Math.min(...la), e=Math.max(...lo), w=Math.min(...lo);
+  let z=maxZ;
+  for(; z>3; z--){
+    const a=prj(n,w,z), b=prj(s,e,z);
+    if(b[0]-a[0]<=W-2*pad && b[1]-a[1]<=H-2*pad) break;
+  }
+  const a=prj(n,w,z), b=prj(s,e,z);
+  return {z, lat:unprjLat((a[1]+b[1])/2,z), lon:(w+e)/2};
+}
+/* ご承諾がまだ（url が null）の施設は出さない。jump の行は常に出す */
+function shown(v){ return v.pins.filter(p=>p.jump||p.url); }
+function relCount(v){ return v.pins.filter(p=>p.k==='rel'&&p.url).length; }
+function subText(){
+  if(cur==='kagawa'){
+    const u=shown(VIEWS.kagawa).filter(p=>p.k==='univ').length;
+    return (u?'大学病院 '+u+'／':'')+'関連施設 '+relCount(VIEWS.kagawa);
+  }
+  return '関連施設 '+relCount(VIEWS.west)+'（香川県内は香川県タブへ）';
+}
+function go(view){ cur=view; render(); }
+
+function render(){
+  const v=VIEWS[cur], ps=shown(v);
+  document.getElementById('mapTitle').textContent=v.title;
+  document.getElementById('mapSub').textContent=subText();
+  document.getElementById('t-kagawa').setAttribute('aria-selected',String(cur==='kagawa'));
+  document.getElementById('t-west').setAttribute('aria-selected',String(cur==='west'));
+
+  list.innerHTML='';
+  ps.forEach(p=>{
+    const li=document.createElement('li');
+    const a=document.createElement(p.jump?'button':'a');
+    a.className='item';
+    if(p.jump){ a.type='button'; a.addEventListener('click',()=>go(p.jump)); }
+    else { a.href=p.url; a.target='_blank'; a.rel='noopener noreferrer'; }
+    a.innerHTML='<span class="mk" style="background:'+KINDS[p.k]+'"></span>'+
+      '<span class="nm">'+p.n+'<span class="sub">'+p.s+'</span></span>'+
+      '<span class="go">'+(p.jump?'香川県の地図へ':'公式サイト ↗')+'</span>';
+    li.appendChild(a); list.appendChild(li);
+  });
+
+  pins.innerHTML='';
+  if(!ps.length){                     /* 掲載施設が0件でも地図計算を壊さない */
+    gmap.removeAttribute('src'); lastSrc=''; openmap.removeAttribute('href');
+    pins.innerHTML='<div class="empty">掲載準備中です</div>';
+    return;
+  }
+  const box=mapbox.getBoundingClientRect();
+  if(!box.width) return;
+  const f=fit(ps, box.width, box.height, 58, ps.length===1?9:14);
+  const src=BASE+f.z+'&ll='+f.lat.toFixed(5)+','+f.lon.toFixed(5);
+  if(src!==lastSrc){ lastSrc=src; gmap.src=src; }
+  openmap.href='https://www.google.com/maps/@'+f.lat.toFixed(5)+','+f.lon.toFixed(5)+','+f.z+'z?hl=ja';
+
+  const c=prj(f.lat,f.lon,f.z);
+  ps.forEach(p=>{
+    const q=prj(p.ll[0],p.ll[1],f.z);
+    const el=document.createElement(p.jump?'button':'a');
+    el.className='gpin s-'+p.side; el.title=p.n;
+    el.style.left=(box.width/2+q[0]-c[0])+'px';
+    el.style.top =(box.height/2+q[1]-c[1])+'px';
+    if(p.jump){ el.type='button'; el.style.cssText+=';background:none;border:0;padding:0;cursor:pointer';
+                el.addEventListener('click',()=>go(p.jump)); }
+    else { el.href=p.url; el.target='_blank'; el.rel='noopener noreferrer'; }
+    el.innerHTML='<span class="gmark" style="background:'+KINDS[p.k]+'"></span>'+
+                 '<span class="glabel">'+p.n+'</span>';
+    pins.appendChild(el);
+    keepInside(el, p.side);
+  });
+}
+/* ラベルが地図の枠からはみ出すとき、内側へ向きを変える／ずらす（スマートフォン対策） */
+function keepInside(el, side){
+  const M=4, bx=mapbox.getBoundingClientRect(), lb=el.querySelector('.glabel');
+  let r=lb.getBoundingClientRect();
+  if(side==='left'  && r.left<bx.left+M)   { el.classList.replace('s-left','s-right'); }
+  if(side==='right' && r.right>bx.right-M) { el.classList.replace('s-right','s-left'); }
+  r=lb.getBoundingClientRect();
+  const dx = r.left<bx.left+M ? bx.left+M-r.left : (r.right>bx.right-M ? bx.right-M-r.right : 0);
+  if(dx) lb.style.marginLeft=dx+'px';
+}
+let rt;
+new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(render,200);}).observe(mapbox);
+document.getElementById('t-kagawa').addEventListener('click',()=>go('kagawa'));
+document.getElementById('t-west').addEventListener('click',()=>go('west'));
+render();
+</script>
+{{ end }}
