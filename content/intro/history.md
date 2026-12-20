@@ -27,7 +27,7 @@ description: "講座の歴史"
 
 <div class="timeline-item">
   <span class="timeline-year">平成18年4月</span>
-  <p class="timeline-text">講座名を「呼吸器・乳腺内分泌外科学講座」に変更。神戸市・神鋼病院に呼吸器外科を開設</p>
+  <p class="timeline-text">講座名を「呼吸器・乳腺内分泌外科学講座」に変更。神戸市・神鋼記念病院に呼吸器外科を開設</p>
 </div>
 
 <div class="timeline-item">
