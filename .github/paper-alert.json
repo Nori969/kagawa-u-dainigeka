@@ -2,7 +2,6 @@
   "_comment": "論文アラートの設定。医局員が増減したら authors を直す。名前は PubMed の表記（姓 + 名の頭文字）。",
   "authors": [
     "Yajima T", "Misaki N", "Matsuura N", "Yamada K", "Sato K", "Liu D",
-    "Yokota N",
     "Yajima R", "Ikeuchi M"
   ],
   "affiliation": "Kagawa University",
