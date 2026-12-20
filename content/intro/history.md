@@ -42,12 +42,12 @@ description: "講座の歴史"
 
 <div class="timeline-item">
   <span class="timeline-year">平成27年10月</span>
-  <p class="timeline-text">坂出市立病院に開設</p>
+  <p class="timeline-text">坂出市立病院に呼吸器外科を開設</p>
 </div>
 
 <div class="timeline-item">
   <span class="timeline-year">平成28年4月</span>
-  <p class="timeline-text">西宮市・明和病院に開設</p>
+  <p class="timeline-text">西宮市・明和病院に呼吸器外科を開設</p>
 </div>
 
 <div class="timeline-item">
