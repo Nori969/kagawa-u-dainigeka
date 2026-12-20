@@ -1,0 +1,26 @@
+# 月1回、医局員が筆頭著者の新しい英文論文を PubMed で探し、見つかったら Issue を作る。
+# 手動で走らせるときは GitHub の Actions タブ → Paper alert → Run workflow。
+name: Paper alert
+
+on:
+  schedule:
+    - cron: "17 0 1 * *"   # 毎月1日 9:17（日本時間）
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ensure label exists
+        run: gh label create paper-alert --color 1a5276 --description "新しい論文の自動アラート" 2>/dev/null || true
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Search PubMed and open issues
+        run: python3 scripts/paper_alert.py
+        env:
+          GH_TOKEN: ${{ github.token }}
